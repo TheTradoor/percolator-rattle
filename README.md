@@ -79,5 +79,7 @@ python3 tools/gen_abi.py --check-lean ../percolator-lean
 
 This runs the original Lean entrypoints on the serialized fixture inputs at slot 123.
 It checks insurance request, cancel, close and the zero-payout withdrawal path, plus vault cancel.
+For vault settlement, the receipt unlocks at slot 500. Settling it at slot 123 must return
+`VErr.withdrawTimerActive` (514).
 The two checkers share the expected receipt and pool bytes, rent refund and return codes.
 Comparisons are before account reaping. Paying CPIs and SBF execution are outside this check.
