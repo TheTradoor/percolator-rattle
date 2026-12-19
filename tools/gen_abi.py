@@ -362,7 +362,12 @@ parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--check-lean", type=Path, metavar="PERCOLATOR_LEAN",
                     help="replay paired ABI fixtures against a local percolator-lean checkout")
 args = parser.parse_args()
+abi_path = Path(HERE).parent / "src" / "Abi.antt"
+generated = "\n".join(out)
 if args.check_lean:
+    if not abi_path.is_file() or abi_path.read_text(encoding="utf-8") != generated:
+        parser.exit(1, "src/Abi.antt is missing or stale. Run python3 tools/gen_abi.py "
+                       "and review the diff before replaying.\n")
     subprocess.run(["lake", "build", "Percolator.InsuranceModule", "Percolator.PercolatorVault"],
                    cwd=args.check_lean, check=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -371,4 +376,4 @@ if args.check_lean:
         subprocess.run(["lake", "env", "lean", "--run", Path(HERE) / "ReplayAbi.lean", cases],
                        cwd=args.check_lean, check=True)
 else:
-    (Path(HERE).parent / "src" / "Abi.antt").write_text("\n".join(out))
+    abi_path.write_text(generated, encoding="utf-8")
