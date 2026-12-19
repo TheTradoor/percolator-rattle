@@ -284,7 +284,7 @@ out += [ixlit("ixPvSettle", ix["pvSettleMaturedWithdraw"]), vdb("dbPvMatured", v
         "fx-pv-settle-cpi : codeOf (settle env0 coreFail ixPvSettle dbPvMatured) ≡ 1\nunfolding K\nfx-pv-settle-cpi = refl\n",
         "-- before the timer: VErr.withdrawTimerActive = 514\n",
         vdb("dbPvEarly", vault(), vrec(unlock=500)),
-        "fx-pv-settle-early : codeOf (settle env0 coreNop ixPvSettle dbPvEarly) ≡ 514\nunfolding K\nfx-pv-settle-early = refl\n",
+        paired("fx-pv-settle-early", "settle env0 coreNop", "ixPvSettle", "dbPvEarly", "codeOf", 514),
         "-- right after a settle the queue is empty: VErr.withdrawNotRequested = 512\n",
         vdb("dbPvSettled", ev, er),
         "fx-pv-settle-twice : codeOf (settle env0 coreNop ixPvSettle dbPvSettled) ≡ 512\nunfolding K\nfx-pv-settle-twice = refl\n"]
